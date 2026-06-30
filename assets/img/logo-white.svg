@@ -1,0 +1,22 @@
+<svg width="280" height="84" viewBox="0 0 280 84" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Paweł Binda — Gabinet Stomatologiczny">
+  <defs>
+    <linearGradient id="lgToothW" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#7ee0c8"/>
+      <stop offset="1" stop-color="#2ec4b6"/>
+    </linearGradient>
+    <linearGradient id="lgLeafW" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#bff3e4"/>
+      <stop offset="1" stop-color="#7ee0c8"/>
+    </linearGradient>
+  </defs>
+  <g transform="translate(8 6)">
+    <circle cx="36" cy="36" r="35" fill="none" stroke="rgba(255,255,255,0.25)" stroke-width="1.5"/>
+    <path d="M36 16c-9 0-15 4-15 13 0 7 2 11 3 18 1 6 2 13 5 13 3 0 3-8 7-8s4 8 7 8c3 0 4-7 5-13 1-7 3-11 3-18 0-9-6-13-15-13z" fill="url(#lgToothW)"/>
+    <path d="M30 25c2-2 7-3 12-1" stroke="#ffffff" stroke-width="2" stroke-linecap="round" opacity="0.9"/>
+    <path d="M48 12c-7 1-12 6-13 13 7 0 13-5 14-12z" fill="url(#lgLeafW)"/>
+  </g>
+  <g transform="translate(92 0)">
+    <text x="0" y="40" font-family="'Cormorant Garamond', Georgia, serif" font-size="34" font-weight="600" fill="#ffffff" letter-spacing="0.5">Paweł Binda</text>
+    <text x="2" y="60" font-family="'Plus Jakarta Sans', Arial, sans-serif" font-size="10.5" font-weight="600" fill="#7ee0c8" letter-spacing="4.2">GABINET STOMATOLOGICZNY</text>
+  </g>
+</svg>
