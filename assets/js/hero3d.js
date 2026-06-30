@@ -88,14 +88,17 @@ if (canvas && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
   });
 
   /* ---------- Resize ---------- */
+  let baseY = 0;
   const resize = () => {
     const w = canvas.clientWidth, h = canvas.clientHeight;
     renderer.setSize(w, h, false);
     camera.aspect = w / h; camera.updateProjectionMatrix();
-    // hide tooth offset on small screens (centre it)
-    toothGroup.position.x = w < 760 ? 0 : 1.4;
+    const mobile = w < 760;
+    // on phones: smaller tooth, pushed lower so it sits behind the lower content
+    toothGroup.position.x = mobile ? 0 : 1.4;
     ring.position.x = toothGroup.position.x;
-    toothGroup.scale.setScalar(w < 760 ? 0.8 : 1.05);
+    toothGroup.scale.setScalar(mobile ? 0.6 : 1.05);
+    baseY = mobile ? -1.7 : 0;
   };
   window.addEventListener('resize', resize);
   resize();
@@ -108,7 +111,7 @@ if (canvas && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
 
     toothGroup.rotation.y = t * 0.5 + mx * 0.8;
     toothGroup.rotation.x = Math.sin(t * 0.5) * 0.12 + my * 0.4;
-    toothGroup.position.y = Math.sin(t * 0.9) * 0.18;
+    toothGroup.position.y = baseY + Math.sin(t * 0.9) * 0.18;
 
     ring.rotation.z = t * 0.3;
     ring.position.y = toothGroup.position.y;
