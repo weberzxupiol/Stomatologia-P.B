@@ -94,13 +94,18 @@ if (canvas && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
     renderer.setSize(w, h, false);
     camera.aspect = w / h; camera.updateProjectionMatrix();
     const mobile = w < 760;
-    // on phones: smaller tooth, pushed lower so it sits behind the lower content
-    toothGroup.position.x = mobile ? 0 : 1.4;
+    // on phones: keep the tooth clearly visible, peeking from the right and
+    // slightly lower so it reads as a hero visual without hiding the text
+    toothGroup.position.x = mobile ? 0.75 : 1.4;
     ring.position.x = toothGroup.position.x;
-    toothGroup.scale.setScalar(mobile ? 0.6 : 1.05);
-    baseY = mobile ? -1.7 : 0;
+    toothGroup.scale.setScalar(mobile ? 0.82 : 1.05);
+    baseY = mobile ? -0.15 : 0;
   };
   window.addEventListener('resize', resize);
+  window.addEventListener('load', resize);
+  window.addEventListener('orientationchange', resize);
+  // guard against a 0-width layout box on first paint (mobile) — keep sizing in sync
+  if (window.ResizeObserver) { new ResizeObserver(resize).observe(canvas); }
   resize();
 
   /* ---------- Animate ---------- */

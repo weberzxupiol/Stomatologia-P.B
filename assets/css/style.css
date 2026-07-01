@@ -411,18 +411,28 @@ h3{font-size:clamp(1.4rem,2.4vw,2rem)}
 /* ---------- Mobile polish ---------- */
 @media(max-width:768px){
   :root{--r-lg:24px;--r-xl:28px}
-  /* hero: keep 3D subtle so text stays readable */
-  #hero-canvas{opacity:.5}
-  .hero__inner{padding-top:120px;padding-bottom:64px}
+  /* hero: 3D tooth clearly visible; text stays readable via shadow */
+  #hero-canvas{opacity:.82}
+  .hero h1,.hero .lead,.hero__badge{text-shadow:0 2px 22px rgba(6,24,30,.75),0 1px 3px rgba(6,24,30,.6)}
+  .hero__stat .n,.hero__stat .l{text-shadow:0 2px 16px rgba(6,24,30,.7)}
+  .hero__inner{padding-top:112px;padding-bottom:64px}
   .hero h1{font-size:clamp(2.3rem,9vw,3rem)}
   .hero__cta{flex-direction:column;align-items:stretch}
   .hero__cta .btn{width:100%;justify-content:center}
   .hero__stats{justify-content:space-between;width:100%}
   .hero__stat .n{font-size:2.1rem}
-  .hero__badge{font-size:.78rem}
-  .nav{padding:12px 18px}
-  .nav.scrolled{padding:10px 18px}
-  .nav__logo img{height:38px}
+  .hero__badge{font-size:.76rem}
+  /* smaller, tighter nav on phones */
+  .nav{padding:9px 15px}
+  .nav.scrolled{padding:7px 15px}
+  .nav__logo img{height:32px}
+  .nav__cta .btn{padding:10px 18px;font-size:.85rem}
+  .nav__burger{padding:6px}
+  .nav__burger span{width:22px}
+  .mobile-menu{gap:2px}
+  .mobile-menu a{font-size:1.5rem;padding:8px}
+  .mobile-menu .btn{font-size:1rem;padding:13px 26px}
+  .mobile-menu .close{font-size:1.7rem;top:18px;right:22px}
   /* tighten section rhythm */
   .section{padding:54px 0}
   .cta-band{padding:40px 22px}
