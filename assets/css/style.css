@@ -412,7 +412,7 @@ h3{font-size:clamp(1.4rem,2.4vw,2rem)}
 @media(max-width:768px){
   :root{--r-lg:24px;--r-xl:28px}
   /* hero: 3D tooth clearly visible; text stays readable via shadow */
-  #hero-canvas{opacity:.82}
+  #hero-canvas{opacity:.75}
   .hero h1,.hero .lead,.hero__badge{text-shadow:0 2px 22px rgba(6,24,30,.75),0 1px 3px rgba(6,24,30,.6)}
   .hero__stat .n,.hero__stat .l{text-shadow:0 2px 16px rgba(6,24,30,.7)}
   .hero__inner{padding-top:112px;padding-bottom:64px}

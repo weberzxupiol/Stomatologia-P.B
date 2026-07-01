@@ -27,12 +27,12 @@ if (canvas && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
   const bodyGeo = new THREE.LatheGeometry(profile, 64);
   bodyGeo.computeVertexNormals();
 
-  const enamel = new THREE.MeshPhysicalMaterial({
-    color: 0xffffff, roughness: 0.15, metalness: 0.0,
-    clearcoat: 1.0, clearcoatRoughness: 0.12,
-    transmission: 0.18, thickness: 1.2, ior: 1.5,
-    sheen: 0.6, sheenColor: new THREE.Color(0x7ee0c8),
-    emissive: new THREE.Color(0x0d6e74), emissiveIntensity: 0.06
+  // Robust glossy material — renders reliably on mobile GPUs and software GL.
+  // (Avoid MeshPhysicalMaterial `transmission`, which needs float render targets
+  //  that many phones / headless renderers don't support → invisible tooth.)
+  const enamel = new THREE.MeshStandardMaterial({
+    color: 0xeef9f5, roughness: 0.26, metalness: 0.18,
+    emissive: new THREE.Color(0x1f9e8f), emissiveIntensity: 0.22
   });
   const tooth = new THREE.Mesh(bodyGeo, enamel);
   toothGroup.add(tooth);
